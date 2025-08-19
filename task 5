@@ -1,0 +1,33 @@
+USE blog;
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    role ENUM('admin', 'editor') DEFAULT 'editor'
+);
+CREATE TABLE IF NOT EXISTS posts (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(100),
+    content TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+INSERT INTO users (username, password, role)
+VALUES ('admin_user', '$2y$10$ExampleHashedPasswordHere...', 'admin');
+INSERT INTO posts (title, content)
+VALUES 
+('Welcome Post', 'This is the first post.'),
+('Security Tips', 'Learn how to protect your PHP app.'),
+('Pagination Test', 'Testing how pagination works.');
+SELECT * FROM posts
+WHERE title LIKE '%security%' OR content LIKE '%security%'
+ORDER BY created_at DESC;
+-- For Page 1
+SELECT * FROM posts
+ORDER BY created_at DESC
+LIMIT 5 OFFSET 0;
+
+-- For Page 2
+SELECT * FROM posts
+ORDER BY created_at DESC
+LIMIT 5 OFFSET 5;
+SELECT id, username, role FROM users;
